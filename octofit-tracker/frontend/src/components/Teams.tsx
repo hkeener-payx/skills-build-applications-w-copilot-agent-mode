@@ -10,7 +10,10 @@ export default function Teams() {
       endpoint="/api/teams"
       dataKey="teams"
       emptyText="No teams yet."
-      renderItem={(team) => <><strong>{team.name}</strong> · {team.members.length} members</>}
+      renderItem={(team) => {
+        const memberCount = team.members.length;
+        return <><strong>{team.name}</strong> · {memberCount} {memberCount === 1 ? 'member' : 'members'}</>;
+      }}
     />
   );
 }
